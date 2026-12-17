@@ -206,7 +206,7 @@ export default function AdminLeadsPage() {
                 </div>
 
                 {/* Status Actions */}
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center shrink-0">
                   {lead.status !== "confirmed" && (
                     <Button
                       size="sm"

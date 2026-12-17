@@ -19,5 +19,9 @@ export function LocationPickerMap(props: {
   longitude: number;
   onChange: (lat: number, lng: number) => void;
 }) {
-  return <LocationPickerInner {...props} />;
+  return (
+    <div className="relative isolate z-0">
+      <LocationPickerInner {...props} />
+    </div>
+  );
 }

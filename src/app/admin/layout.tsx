@@ -1,7 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { AdminSidebar } from "@/components/admin/admin-sidebar";
+import { AdminShell } from "@/components/admin/admin-shell";
 
 export default async function AdminLayout({
   children,
@@ -27,10 +27,5 @@ export default async function AdminLayout({
     redirect("/");
   }
 
-  return (
-    <div className="flex min-h-[calc(100vh-4rem)] flex-col bg-[#F8FAFC] lg:flex-row">
-      <AdminSidebar />
-      <div className="flex-1 p-4 sm:p-6 lg:p-8">{children}</div>
-    </div>
-  );
+  return <AdminShell>{children}</AdminShell>;
 }

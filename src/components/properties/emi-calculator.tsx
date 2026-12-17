@@ -90,7 +90,7 @@ export function EMICalculator({
   return (
     <section
       id="emi-calculator"
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -186,7 +186,7 @@ export function EMICalculator({
       </div>
 
       {/* Interactive Controls */}
-      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
         <div>
           <div className="flex justify-between text-xs font-semibold">
             <span className="text-slate-600">Down Payment</span>
@@ -227,14 +227,14 @@ export function EMICalculator({
           <span className="block text-xs font-semibold text-slate-600">
             Loan Tenure (Years)
           </span>
-          <div className="mt-2 flex gap-1.5">
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {[10, 15, 20, 25, 30].map((yr) => (
               <button
                 key={yr}
                 type="button"
                 onClick={() => setTenureYears(yr)}
                 className={cn(
-                  "flex-1 rounded-lg border py-1.5 text-xs font-bold tabular-nums cursor-pointer transition-colors",
+                  "flex-1 min-w-[44px] rounded-lg border py-1.5 text-xs font-bold tabular-nums cursor-pointer transition-colors",
                   tenureYears === yr
                     ? "border-[#0F172A] bg-[#0F172A] text-white"
                     : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"

@@ -4,8 +4,6 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import { AuthProvider } from "@/components/providers/auth-provider";
 import { FavoritesProvider } from "@/components/providers/favorites-provider";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -42,9 +40,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A]">
         <AuthProvider>
           <FavoritesProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
+            {children}
             <Toaster position="bottom-right" richColors />
           </FavoritesProvider>
         </AuthProvider>

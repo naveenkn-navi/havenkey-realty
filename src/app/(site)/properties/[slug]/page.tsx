@@ -351,7 +351,7 @@ export default async function PropertyDetailsPage({
 
           {/* RIGHT 4 COLUMNS — STICKY TOUR INQUIRY */}
           <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-24">
+            <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto rounded-2xl">
               <TourInquiryForm
                 propertyId={property.id}
                 propertySlug={property.slug}
@@ -386,7 +386,7 @@ export default async function PropertyDetailsPage({
       </div>
 
       {/* MOBILE STICKY BOTTOM ACTION BAR */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
         <div>
           <p className="text-[11px] font-medium text-slate-500">
             {property.listingType === "sale" ? "Guide Price" : "Monthly Lease"}
@@ -397,7 +397,7 @@ export default async function PropertyDetailsPage({
         </div>
         <a
           href="#tour-inquiry"
-          className="inline-flex items-center justify-center rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#1D4ED8]"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#1D4ED8]"
         >
           Schedule Tour
         </a>

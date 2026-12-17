@@ -14,6 +14,7 @@ interface GalleryLightboxProps {
 export function GalleryLightbox({ images, title }: GalleryLightboxProps) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const safeImages = images.length > 0 ? images : [];
 
@@ -24,6 +25,20 @@ export function GalleryLightbox({ images, title }: GalleryLightboxProps) {
   const goNext = useCallback(() => {
     setActiveIndex((prev) => (prev === safeImages.length - 1 ? 0 : prev + 1));
   }, [safeImages.length]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStartX(e.touches[0].clientX);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) goPrev();
+      else goNext();
+    }
+    setTouchStartX(null);
+  };
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -46,7 +61,11 @@ export function GalleryLightbox({ images, title }: GalleryLightboxProps) {
   return (
     <>
       {/* MOBILE / TABLET CAROUSEL */}
-      <div className="relative md:hidden overflow-hidden rounded-2xl bg-slate-100 aspect-[16/10]">
+      <div
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className="relative md:hidden overflow-hidden rounded-2xl bg-slate-100 aspect-[16/10]"
+      >
         <Image
           src={safeImages[activeIndex].url}
           alt={safeImages[activeIndex].caption || title}
@@ -62,7 +81,7 @@ export function GalleryLightbox({ images, title }: GalleryLightboxProps) {
               type="button"
               onClick={goPrev}
               aria-label="Previous photo"
-              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md"
+              className="absolute left-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -70,7 +89,7 @@ export function GalleryLightbox({ images, title }: GalleryLightboxProps) {
               type="button"
               onClick={goNext}
               aria-label="Next photo"
-              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md"
+              className="absolute right-3 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -188,7 +207,7 @@ export function GalleryLightbox({ images, title }: GalleryLightboxProps) {
           </div>
 
           {/* Thumbnail Strip */}
-          <div className="flex items-center justify-center gap-2 overflow-x-auto px-4 py-3 border-t border-white/10">
+          <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto px-4 py-3 border-t border-white/10">
             {safeImages.map((img, idx) => (
               <button
                 key={img.id}

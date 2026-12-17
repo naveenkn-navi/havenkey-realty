@@ -108,7 +108,7 @@ export function TourInquiryForm({
   return (
     <aside
       id="tour-inquiry"
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
     >
       {/* Advisor Header */}
       <div className="flex items-center gap-3.5 border-b border-slate-100 pb-5">

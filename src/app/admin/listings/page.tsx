@@ -124,15 +124,124 @@ export default function AdminListingsPage() {
         />
       </div>
 
-      {/* Responsive Table */}
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
+      {/* MOBILE CARD LIST (< md) */}
+      <div className="space-y-3 md:hidden">
+        {loading ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-400">
+            Loading inventory...
+          </div>
+        ) : filtered.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+            No matching residences found.
+          </div>
+        ) : (
+          filtered.map((prop) => {
+            const cover =
+              prop.images.find((i) => i.isPrimary)?.url ?? prop.images[0]?.url;
+
+            return (
+              <div
+                key={prop.id}
+                className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+                    {cover && (
+                      <Image
+                        src={cover}
+                        alt={prop.title}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="line-clamp-1 text-sm font-bold text-[#0F172A]">
+                      {prop.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {prop.neighborhood}, {prop.city}
+                    </p>
+                    <p className="mt-1 text-sm font-bold text-[#0F172A] tabular-nums">
+                      {formatINR(prop.price, prop.listingType)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleFeatured(prop)}
+                    aria-label="Toggle featured"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg hover:bg-slate-100 cursor-pointer"
+                  >
+                    <Star
+                      className={cn(
+                        "h-4 w-4",
+                        prop.isFeatured
+                          ? "fill-amber-400 text-amber-400"
+                          : "text-slate-300"
+                      )}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                  <select
+                    value={prop.status}
+                    onChange={(e) =>
+                      handleStatusChange(
+                        prop.id,
+                        e.target.value as PropertyStatus
+                      )
+                    }
+                    aria-label="Listing status"
+                    className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-700"
+                  >
+                    <option value="active">Available</option>
+                    <option value="pending">Under Offer</option>
+                    <option value="sold">Sold</option>
+                  </select>
+
+                  <div className="flex items-center gap-1.5">
+                    <Link
+                      href={`/properties/${prop.slug}`}
+                      target="_blank"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50"
+                      title="View live page"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </Link>
+                    <Link
+                      href={`/admin/listings/${prop.id}/edit`}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#2563EB] hover:bg-blue-50"
+                      title="Edit residence"
+                    >
+                      <Edit className="h-4 w-4" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(prop)}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      title="Delete residence"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* DESKTOP & TABLET TABLE (md+) */}
+      <div className="hidden md:block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-4 py-3.5">Residence</th>
                 <th className="px-4 py-3.5">Price</th>
-                <th className="px-4 py-3.5">Specs</th>
+                <th className="hidden lg:table-cell px-4 py-3.5">Specs</th>
                 <th className="px-4 py-3.5">Status</th>
                 <th className="px-4 py-3.5 text-center">Featured</th>
                 <th className="px-4 py-3.5 text-right">Actions</th>
@@ -187,7 +296,7 @@ export default function AdminListingsPage() {
                         {formatINR(prop.price, prop.listingType)}
                       </td>
 
-                      <td className="px-4 py-3.5 text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap">
+                      <td className="hidden lg:table-cell px-4 py-3.5 text-xs font-medium text-slate-600 tabular-nums whitespace-nowrap">
                         {formatBHK(prop.bedrooms, prop.propertyType)} •{" "}
                         {prop.sqft.toLocaleString("en-IN")} Sq. Ft.
                       </td>

@@ -44,7 +44,9 @@ export default function AuthPage() {
         }
         await refreshAuth();
         toast.success("Welcome back to HavenKey Realty");
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.assign("/");
+        return;
       } else {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
@@ -60,6 +62,7 @@ export default function AuthPage() {
         if (data.session) {
           await refreshAuth();
           toast.success("Account created! Welcome to HavenKey Realty.");
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
           window.location.assign("/");
         } else {
           toast.success(

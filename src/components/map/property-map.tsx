@@ -24,5 +24,9 @@ interface PropertyMapProps {
 }
 
 export function PropertyMap(props: PropertyMapProps) {
-  return <LeafletMapInner {...props} />;
+  return (
+    <div className="relative isolate z-0 h-full w-full">
+      <LeafletMapInner {...props} />
+    </div>
+  );
 }
