@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
    */
   logoPath: null as string | null,
   logoDarkPath: null as string | null,
-  whatsappNumber: "919820144510",
+  whatsappNumber: "918892092323",
   whatsappDefaultMessage:
     "Hi HavenKey Realty, I'd like to speak with an advisor about your luxury residences.",
   contactPhone: "+91 8892092323",
