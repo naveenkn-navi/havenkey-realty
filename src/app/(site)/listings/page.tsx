@@ -1,9 +1,9 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { fetchAllPropertiesFromDB } from "@/lib/data/server-repository";
+import { fetchPropertySummariesFromDB } from "@/lib/data/server-repository";
 import { ListingsExplorer } from "@/components/listings/listings-explorer";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Explore Luxury Residences",
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ListingsPage() {
-  const initialProperties = await fetchAllPropertiesFromDB();
+  const initialProperties = await fetchPropertySummariesFromDB();
 
   return (
     <Suspense

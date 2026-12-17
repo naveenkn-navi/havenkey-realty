@@ -13,7 +13,7 @@ import {
   Trees,
 } from "lucide-react";
 import { getCityCountsFromList } from "@/lib/data/repository";
-import { fetchAllPropertiesFromDB } from "@/lib/data/server-repository";
+import { fetchPropertySummariesFromDB } from "@/lib/data/server-repository";
 import { CITY_SUMMARIES } from "@/lib/data/properties";
 import { PropertyCard } from "@/components/properties/property-card";
 import { HeroSearch } from "@/components/home/hero-search";
@@ -47,10 +47,10 @@ const PROPERTY_STYLES = [
   },
 ];
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
-  const allProperties = await fetchAllPropertiesFromDB();
+  const allProperties = await fetchPropertySummariesFromDB();
   const featured = allProperties
     .filter((p) => p.isFeatured && p.status !== "sold")
     .slice(0, 6);
@@ -96,6 +96,7 @@ export default async function HomePage() {
                 <Link
                   key={city}
                   href={`/listings?city=${encodeURIComponent(city)}`}
+                  prefetch={false}
                   className="rounded-full border border-white/15 bg-white/10 px-3 py-1 font-medium text-white hover:bg-white/20 transition-colors"
                 >
                   {city}
@@ -175,6 +176,7 @@ export default async function HomePage() {
                 <Link
                   key={item.type}
                   href={`/listings?propertyType=${item.type}`}
+                  prefetch={false}
                   className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition-all hover:border-[#2563EB] hover:bg-white hover:shadow-md"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0F172A] text-white group-hover:bg-[#2563EB] transition-colors">
@@ -221,6 +223,7 @@ export default async function HomePage() {
             <Link
               key={item.city}
               href={`/listings?city=${encodeURIComponent(item.city)}`}
+              prefetch={false}
               className="group relative h-60 overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-sm"
             >
               <Image

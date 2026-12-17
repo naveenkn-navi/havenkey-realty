@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from "react";
 import type { User } from "@supabase/supabase-js";
@@ -34,22 +35,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(() => getSupabaseConfig().isConfigured);
+  const loadedProfileUserIdRef = useRef<string | null>(null);
 
-  const loadUserAndProfile = useCallback(async () => {
-    const { isConfigured } = getSupabaseConfig();
-    if (!isConfigured) {
-      setLoading(false);
-      return;
-    }
+  const hydrateForUser = useCallback(
+    async (currentUser: User | null, force = false) => {
+      setUser(currentUser);
 
-    const supabase = createClient();
-    const {
-      data: { user: currentUser },
-    } = await supabase.auth.getUser();
+      if (!currentUser) {
+        loadedProfileUserIdRef.current = null;
+        setProfile(null);
+        setLoading(false);
+        return;
+      }
 
-    setUser(currentUser ?? null);
+      if (!force && loadedProfileUserIdRef.current === currentUser.id) {
+        setLoading(false);
+        return;
+      }
 
-    if (currentUser) {
+      loadedProfileUserIdRef.current = currentUser.id;
+      const supabase = createClient();
       const { data: prof } = await supabase
         .from("profiles")
         .select("id, email, full_name, phone, role, title")
@@ -78,12 +83,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           title: null,
         });
       }
-    } else {
-      setProfile(null);
+
+      setLoading(false);
+    },
+    []
+  );
+
+  const refreshAuth = useCallback(async () => {
+    const { isConfigured } = getSupabaseConfig();
+    if (!isConfigured) {
+      setLoading(false);
+      return;
     }
 
-    setLoading(false);
-  }, []);
+    const supabase = createClient();
+    const {
+      data: { user: currentUser },
+    } = await supabase.auth.getUser();
+    await hydrateForUser(currentUser ?? null, true);
+  }, [hydrateForUser]);
 
   useEffect(() => {
     const { isConfigured } = getSupabaseConfig();
@@ -92,31 +110,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const supabase = createClient();
     let mounted = true;
 
-    const syncSession = async () => {
-      if (!mounted) return;
-      await loadUserAndProfile();
-    };
-
+    // onAuthStateChange emits INITIAL_SESSION immediately on mount with zero extra auth/v1/user call
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(() => {
-      void syncSession();
-    });
-
-    // Trigger initial session check via microtask so setState is async
-    Promise.resolve().then(() => {
-      void syncSession();
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      void hydrateForUser(session?.user ?? null);
     });
 
     return () => {
       mounted = false;
       subscription.unsubscribe();
     };
-  }, [loadUserAndProfile]);
+  }, [hydrateForUser]);
 
   const signOut = useCallback(async () => {
     const supabase = createClient();
     await supabase.auth.signOut();
+    loadedProfileUserIdRef.current = null;
     setUser(null);
     setProfile(null);
   }, []);
@@ -127,7 +138,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         profile,
         loading,
-        refreshAuth: loadUserAndProfile,
+        refreshAuth,
         signOut,
       }}
     >

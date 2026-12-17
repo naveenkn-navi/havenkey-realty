@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo } from "react";
 import Link from "next/link";
+import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import type { Property } from "@/lib/types/domain";

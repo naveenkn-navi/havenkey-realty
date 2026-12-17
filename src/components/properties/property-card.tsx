@@ -50,6 +50,7 @@ export function PropertyCard({
       {/* Image Container */}
       <Link
         href={`/properties/${property.slug}`}
+        prefetch={false}
         className={cn(
           "relative block w-full overflow-hidden bg-slate-100",
           compact ? "aspect-[16/10]" : "aspect-[16/10]"
@@ -120,6 +121,7 @@ export function PropertyCard({
       {/* Card Body */}
       <Link
         href={`/properties/${property.slug}`}
+        prefetch={false}
         className="flex flex-1 flex-col justify-between p-4 sm:p-5"
       >
         <div>

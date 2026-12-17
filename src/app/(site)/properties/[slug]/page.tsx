@@ -38,7 +38,7 @@ import { PropertyActions } from "@/components/properties/property-actions";
 import { PropertyCard } from "@/components/properties/property-card";
 import { PropertyMap } from "@/components/map/property-map";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

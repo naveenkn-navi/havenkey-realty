@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
 

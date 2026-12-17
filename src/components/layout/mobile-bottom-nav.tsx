@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -18,44 +18,51 @@ export function MobileBottomNav() {
   const pathname = usePathname();
   const { user } = useAuth();
   const { favoriteIds } = useFavorites();
+  const [pendingHref, setPendingHref] = useState<{
+    from: string;
+    to: string;
+  } | null>(null);
 
   // Property details page has its own sticky Price + Schedule Tour bar on mobile
   if (pathname.startsWith("/properties/")) {
     return null;
   }
 
+  const optimisticPath =
+    pendingHref && pendingHref.from === pathname ? pendingHref.to : pathname;
+
   const tabs = [
     {
       href: "/",
       label: "Home",
       icon: Home,
-      active: pathname === "/",
+      active: optimisticPath === "/",
     },
     {
       href: "/listings",
       label: "Explore",
       icon: Compass,
-      active: pathname.startsWith("/listings"),
+      active: optimisticPath.startsWith("/listings"),
     },
     {
       href: "/favorites",
       label: "Saved",
       icon: Heart,
       badge: favoriteIds.length,
-      active: pathname.startsWith("/favorites"),
+      active: optimisticPath.startsWith("/favorites"),
     },
     user
       ? {
           href: "/tours",
           label: "My Tours",
           icon: CalendarCheck,
-          active: pathname.startsWith("/tours"),
+          active: optimisticPath.startsWith("/tours"),
         }
       : {
           href: "/auth",
           label: "Sign In",
           icon: LogIn,
-          active: pathname.startsWith("/auth"),
+          active: optimisticPath.startsWith("/auth"),
         },
   ];
 
@@ -70,8 +77,16 @@ export function MobileBottomNav() {
           <Link
             key={tab.href}
             href={tab.href}
+            onClick={(e) => {
+              if (tab.href === pathname) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+              }
+              setPendingHref({ from: pathname, to: tab.href });
+            }}
             className={cn(
-              "relative flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-colors",
+              "relative flex min-h-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-semibold transition-transform active:scale-95",
               tab.active ? "text-[#2563EB]" : "text-slate-500 hover:text-slate-900"
             )}
           >

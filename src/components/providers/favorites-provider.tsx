@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -65,15 +66,24 @@ const UUID_REGEX =
 
 export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
+  const userId = user?.id ?? null;
+
   const localFavoriteIds = useSyncExternalStore(
     subscribe,
     getSnapshot,
     getServerSnapshot
   );
   const [dbFavoriteIds, setDbFavoriteIds] = useState<string[] | null>(null);
+  const loadedUserIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!user) return;
+    if (!userId) {
+      loadedUserIdRef.current = null;
+      return;
+    }
+
+    if (loadedUserIdRef.current === userId) return;
+    loadedUserIdRef.current = userId;
 
     let cancelled = false;
     const loadFromDb = async () => {
@@ -81,7 +91,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
       const { data, error } = await supabase
         .from("favorites")
         .select("property_id, properties(slug)")
-        .eq("user_id", user.id);
+        .eq("user_id", userId);
 
       if (!cancelled && !error && data) {
         const ids = data.flatMap((row: Record<string, unknown>) => {
@@ -99,16 +109,40 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [user]);
+  }, [userId]);
 
-  const activeIds = user && dbFavoriteIds !== null ? dbFavoriteIds : localFavoriteIds;
+  const activeIds =
+    userId && dbFavoriteIds !== null ? dbFavoriteIds : localFavoriteIds;
 
   const toggleFavorite = useCallback(
     (idOrSlug: string, title?: string, slug?: string) => {
-      if (user) {
+      if (userId) {
         const supabase = createClient();
-        const isSaved = (dbFavoriteIds ?? []).includes(idOrSlug) ||
-          (slug ? (dbFavoriteIds ?? []).includes(slug) : false);
+        const prevIds = dbFavoriteIds ?? [];
+        const isSaved =
+          prevIds.includes(idOrSlug) ||
+          (slug ? prevIds.includes(slug) : false);
+
+        // Optimistic UI update (0ms feedback)
+        if (isSaved) {
+          setDbFavoriteIds(
+            prevIds.filter(
+              (item) => item !== idOrSlug && item !== slug
+            )
+          );
+          toast.success(
+            `Removed ${title ? `"${title}"` : "property"} from saved homes`
+          );
+        } else {
+          setDbFavoriteIds([
+            ...prevIds,
+            idOrSlug,
+            ...(slug && slug !== idOrSlug ? [slug] : []),
+          ]);
+          toast.success(
+            `Saved ${title ? `"${title}"` : "property"} to your account`
+          );
+        }
 
         void (async () => {
           let resolvedId = idOrSlug;
@@ -122,7 +156,8 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           }
 
           if (!UUID_REGEX.test(resolvedId)) {
-            toast.error("Run Supabase schema & seed SQL first to save to DB.");
+            setDbFavoriteIds(prevIds);
+            toast.error("Unable to sync favorite with database.");
             return;
           }
 
@@ -130,33 +165,21 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
             const { error } = await supabase
               .from("favorites")
               .delete()
-              .eq("user_id", user.id)
+              .eq("user_id", userId)
               .eq("property_id", resolvedId);
 
-            if (!error) {
-              setDbFavoriteIds((prev) =>
-                (prev ?? []).filter(
-                  (item) => item !== resolvedId && item !== idOrSlug && item !== slug
-                )
-              );
-              toast.success(
-                `Removed ${title ? `"${title}"` : "property"} from saved homes`
-              );
+            if (error) {
+              setDbFavoriteIds(prevIds);
+              toast.error("Failed to remove favorite");
             }
           } else {
             const { error } = await supabase.from("favorites").insert({
-              user_id: user.id,
+              user_id: userId,
               property_id: resolvedId,
             });
-            if (!error) {
-              setDbFavoriteIds((prev) => [
-                ...(prev ?? []),
-                resolvedId,
-                ...(slug ? [slug] : []),
-              ]);
-              toast.success(
-                `Saved ${title ? `"${title}"` : "property"} to your account`
-              );
+            if (error) {
+              setDbFavoriteIds(prevIds);
+              toast.error("Failed to save favorite");
             }
           }
         })();
@@ -186,7 +209,7 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
           : `Saved ${title ? `"${title}"` : "property"} to your shortlist`
       );
     },
-    [user, dbFavoriteIds]
+    [userId, dbFavoriteIds]
   );
 
   const isFavorite = useCallback(
@@ -194,10 +217,10 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     [activeIds]
   );
 
-  // Deduplicate count when both UUID and slug are tracked for DB items
-  const uniqueCountIds = user && dbFavoriteIds !== null
-    ? dbFavoriteIds.filter((id) => UUID_REGEX.test(id))
-    : localFavoriteIds;
+  const uniqueCountIds =
+    userId && dbFavoriteIds !== null
+      ? dbFavoriteIds.filter((id) => UUID_REGEX.test(id))
+      : localFavoriteIds;
 
   return (
     <FavoritesContext.Provider

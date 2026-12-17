@@ -44,6 +44,14 @@ export async function fetchAdminPropertyById(
   return mapDbPropertyToDomain(data as DbPropertyRow);
 }
 
+async function triggerPublicRevalidate() {
+  try {
+    await fetch("/api/revalidate", { method: "POST" });
+  } catch {
+    // Non-blocking cache invalidation
+  }
+}
+
 export async function updatePropertyQuickFields(
   id: string,
   updates: { status?: PropertyStatus; is_featured?: boolean }
@@ -55,6 +63,7 @@ export async function updatePropertyQuickFields(
     .eq("id", id);
 
   if (error) return { ok: false, error: error.message };
+  await triggerPublicRevalidate();
   return { ok: true };
 }
 
@@ -64,6 +73,7 @@ export async function deleteAdminProperty(
   const supabase = createClient();
   const { error } = await supabase.from("properties").delete().eq("id", id);
   if (error) return { ok: false, error: error.message };
+  await triggerPublicRevalidate();
   return { ok: true };
 }
 
@@ -158,6 +168,7 @@ export async function saveAdminProperty(
     }
   }
 
+  await triggerPublicRevalidate();
   return { ok: true, id: propertyId };
 }
 

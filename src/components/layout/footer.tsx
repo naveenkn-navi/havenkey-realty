@@ -74,6 +74,7 @@ export function Footer() {
                   <li key={city}>
                     <Link
                       href={`/listings?city=${encodeURIComponent(city)}`}
+                      prefetch={false}
                       className="hover:text-white transition-colors"
                     >
                       {city} Luxury Homes
