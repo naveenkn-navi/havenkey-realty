@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
-  Building2,
   CalendarClock,
   ChevronDown,
   LayoutDashboard,
@@ -18,6 +17,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { Drawer } from "@/components/ui/drawer";
 
 const ADMIN_NAV = [
@@ -177,18 +177,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/admin" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] text-white shadow-xs">
-              <Building2 className="h-5 w-5 text-[#60A5FA]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm sm:text-base font-bold tracking-tight text-[#0F172A] leading-none">
-                HavenKey
-              </span>
-              <span className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
-                Agent Portal
-              </span>
-            </div>
+          <Link href="/admin">
+            <BrandLogo variant="light" subtitle="Agent Portal" />
           </Link>
         </div>
 
@@ -266,12 +256,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {navList(() => setDrawerOpen(false))}
       </Drawer>
 
-      {/* MOBILE PERSISTENT BOTTOM TAB BAR (< md) */}
+      {/* MOBILE PERSISTENT BOTTOM TAB BAR (< md) — 3 clean tabs: Overview, Listings, Leads */}
       <nav
         aria-label="Mobile admin navigation"
         className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
       >
-        {ADMIN_NAV.map((item) => {
+        {ADMIN_NAV.filter((item) => item.shortLabel !== "Add").map((item) => {
           const Icon = item.icon;
           const active = item.isActive(pathname);
           return (

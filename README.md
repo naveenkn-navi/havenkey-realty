@@ -41,15 +41,18 @@ Use the **1-Click Demo Login** buttons on `/auth`, or sign in manually:
 
 ## Tech Stack
 
-- **Framework:** Next.js 16 (App Router), React 19, TypeScript (`strict: true`)
-- **Styling:** Tailwind CSS v4, `shadcn/ui`-style primitives, `lucide-react`, `sonner`
-- **Maps:** Leaflet + `react-leaflet` (loaded dynamically with `ssr: false`) + CartoDB Voyager / OpenStreetMap tiles
-- **Forms & Validation:** `react-hook-form`, `zod`, `@hookform/resolvers`
-- **Backend:** Supabase PostgreSQL, Row Level Security (RLS), `@supabase/ssr` Auth, Supabase Storage
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Frontend** | Next.js 16, React, TypeScript | Full-stack App Router architecture and type-safe UI |
+| **Styling** | Tailwind CSS, Lucide Icons | Responsive design system across mobile, tablet, and desktop |
+| **Maps** | Leaflet, OpenStreetMap | Interactive split-screen property map and admin pin picker |
+| **Forms & Validation** | React Hook Form, Zod | Type-safe tour booking and listing management forms |
+| **Backend & Auth** | Supabase (PostgreSQL, Auth, Storage) | Database with Row Level Security, role-based access, and image uploads |
+| **Hosting** | Vercel | Production deployment and edge routing |
 
 ---
 
-## Local Setup
+## Getting Started
 
 1. **Install dependencies:**
    ```bash
@@ -57,29 +60,16 @@ Use the **1-Click Demo Login** buttons on `/auth`, or sign in manually:
    ```
 
 2. **Configure environment variables:**
-   Create `.env.local` from `.env.example`:
+   Copy `.env.example` to `.env.local` and add your Supabase project URL and publishable key:
    ```env
    NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your_key_here
    ```
 
-3. **Run Supabase SQL migrations & seed data:**
-   In your Supabase Dashboard -> **SQL Editor**, run in order:
-   1. `supabase/migrations/001_initial_schema.sql`
-   2. `supabase/seed.sql`
-   3. `supabase/demo_users.sql`
+3. **Set up the database:**
+   Run `supabase/migrations/001_initial_schema.sql`, `supabase/seed.sql`, and `supabase/demo_users.sql` in your Supabase SQL Editor.
 
-4. **Start the development server:**
+4. **Run the app:**
    ```bash
    npm run dev
    ```
-
----
-
-## Vercel Deployment
-
-1. Import this repository into [Vercel](https://vercel.com/new).
-2. Add the same two environment variables in **Project Settings -> Environment Variables**:
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-3. Deploy!

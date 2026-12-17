@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import {
-  Building2,
   KeyRound,
   Lock,
   Mail,
@@ -14,6 +13,7 @@ import {
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/components/providers/auth-provider";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -122,13 +122,8 @@ export default function AuthPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/75 via-[#0F172A]/65 to-[#0F172A]/95" />
 
-          <div className="relative z-10 flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
-              <Building2 className="h-5 w-5 text-[#60A5FA]" />
-            </div>
-            <span className="text-base font-bold tracking-tight">
-              HavenKey Realty
-            </span>
+          <div className="relative z-10">
+            <BrandLogo variant="dark" />
           </div>
 
           <div className="relative z-10 space-y-4">

@@ -17,6 +17,7 @@ import { fetchAllPropertiesFromDB } from "@/lib/data/server-repository";
 import { CITY_SUMMARIES } from "@/lib/data/properties";
 import { PropertyCard } from "@/components/properties/property-card";
 import { HeroSearch } from "@/components/home/hero-search";
+import { TestimonialsAndFaq } from "@/components/home/testimonials-faq";
 import { Button } from "@/components/ui/button";
 
 const PROPERTY_STYLES = [
@@ -305,6 +306,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <TestimonialsAndFaq />
     </div>
   );
 }

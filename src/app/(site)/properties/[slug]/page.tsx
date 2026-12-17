@@ -28,6 +28,8 @@ import {
   formatSqft,
   formatStatusLabel,
 } from "@/lib/format";
+import { SITE_CONFIG } from "@/config/site";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { Badge } from "@/components/ui/badge";
 import { GalleryLightbox } from "@/components/properties/gallery-lightbox";
 import { EMICalculator } from "@/components/properties/emi-calculator";
@@ -69,10 +71,22 @@ export default async function PropertyDetailsPage({
   const similarProperties = await fetchSimilarPropertiesFromDB(property, 3);
 
   return (
-    <div className="bg-[#F8FAFC] pb-24 lg:pb-16">
-      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+    <div className="bg-[#F8FAFC] pb-24 lg:pb-16 print:bg-white print:pb-0">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 print:px-0 print:pt-0">
+        {/* PRINT-ONLY BRANDED BROCHURE HEADER */}
+        <div className="hidden print:flex items-center justify-between border-b-2 border-[#0F172A] pb-4 mb-6">
+          <BrandLogo variant="light" />
+          <div className="text-right text-xs text-slate-600">
+            <p className="font-bold text-[#0F172A]">{SITE_CONFIG.contactPhone}</p>
+            <p>{SITE_CONFIG.contactEmail}</p>
+            <p>
+              Advisor: {property.agent.fullName} (RERA: {property.agent.reraId})
+            </p>
+          </div>
+        </div>
+
         {/* TOP BREADCRUMBS & ACTIONS */}
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <nav
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-xs font-medium text-slate-500"
@@ -316,15 +330,17 @@ export default async function PropertyDetailsPage({
             </section>
 
             {/* Interactive EMI Calculator */}
-            <EMICalculator
-              propertyPrice={property.price}
-              annualPropertyTax={property.propertyTaxAnnual}
-              monthlyMaintenance={property.maintenanceMonthly}
-              listingType={property.listingType}
-            />
+            <div className="print:hidden">
+              <EMICalculator
+                propertyPrice={property.price}
+                annualPropertyTax={property.propertyTaxAnnual}
+                monthlyMaintenance={property.maintenanceMonthly}
+                listingType={property.listingType}
+              />
+            </div>
 
             {/* Location & Neighborhood Map */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs print:hidden">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-lg font-bold text-[#0F172A]">
@@ -350,7 +366,7 @@ export default async function PropertyDetailsPage({
           </div>
 
           {/* RIGHT 4 COLUMNS — STICKY TOUR INQUIRY */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 print:hidden">
             <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto rounded-2xl">
               <TourInquiryForm
                 propertyId={property.id}
@@ -364,7 +380,7 @@ export default async function PropertyDetailsPage({
 
         {/* SIMILAR RESIDENCES */}
         {similarProperties.length > 0 && (
-          <section className="mt-14 border-t border-slate-200 pt-10">
+          <section className="mt-14 border-t border-slate-200 pt-10 print:hidden">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-2xl sm:text-3xl font-semibold text-[#0F172A]">
                 Similar Residences You May Like
@@ -386,7 +402,7 @@ export default async function PropertyDetailsPage({
       </div>
 
       {/* MOBILE STICKY BOTTOM ACTION BAR */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-slate-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden print:hidden">
         <div>
           <p className="text-[11px] font-medium text-slate-500">
             {property.listingType === "sale" ? "Guide Price" : "Monthly Lease"}

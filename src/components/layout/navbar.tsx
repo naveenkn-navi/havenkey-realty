@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
-  Building2,
   CalendarCheck,
   ChevronDown,
   Heart,
@@ -18,6 +17,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useFavorites } from "@/components/providers/favorites-provider";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Drawer } from "@/components/ui/drawer";
 
@@ -25,7 +25,7 @@ const NAV_LINKS = [
   { href: "/listings?listingType=sale", label: "Buy" },
   { href: "/listings?listingType=rent", label: "Rent" },
   { href: "/listings", label: "All Residences" },
-  { href: "/#cities", label: "Cities" },
+  { href: "/contact", label: "Contact" },
 ];
 
 function getInitials(name?: string | null, email?: string | null): string {
@@ -88,21 +88,11 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md print:hidden">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] text-white shadow-sm transition-transform group-hover:scale-105">
-              <Building2 className="h-5 w-5 text-[#60A5FA]" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-bold tracking-tight text-[#0F172A] leading-none">
-                HavenKey
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB] mt-0.5 whitespace-nowrap">
-                Luxury Realty
-              </span>
-            </div>
+          <Link href="/" className="group shrink-0">
+            <BrandLogo variant="light" className="transition-transform group-hover:scale-[1.02]" />
           </Link>
 
           {/* Desktop Nav (lg+ only, >= 1024px) */}

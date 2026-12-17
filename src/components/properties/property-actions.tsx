@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Heart, Share2 } from "lucide-react";
+import { Heart, Printer, Share2 } from "lucide-react";
 import { toast } from "sonner";
 import { useFavorites } from "@/components/providers/favorites-provider";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,16 @@ export function PropertyActions({
   };
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 print:hidden">
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => window.print()}
+        className="gap-1.5"
+      >
+        <Printer className="h-3.5 w-3.5" />
+        Brochure / PDF
+      </Button>
       <Button
         variant="outline"
         size="sm"

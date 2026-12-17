@@ -1,33 +1,24 @@
 import React from "react";
 import Link from "next/link";
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import { SITE_CONFIG } from "@/config/site";
+import { BrandLogo } from "@/components/layout/brand-logo";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0F172A] text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#0F172A] text-slate-300 border-t border-slate-800 print:hidden">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white">
-                <Building2 className="h-5 w-5 text-[#60A5FA]" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-base font-bold tracking-tight text-white leading-none">
-                  HavenKey
-                </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#60A5FA] mt-0.5">
-                  Luxury Realty
-                </span>
-              </div>
+            <Link href="/" className="inline-block">
+              <BrandLogo variant="dark" />
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
-              Curated luxury residences, sea-facing penthouses, and architectural
-              villas across India&apos;s premier neighborhoods.
+              {SITE_CONFIG.description}
             </p>
             <div className="inline-flex items-center gap-2 rounded-full bg-slate-800/80 px-3 py-1 text-xs font-medium text-slate-300 border border-slate-700">
-              RERA Verified Advisory Desk
+              {SITE_CONFIG.reraBadgeText}
             </div>
           </div>
 
@@ -63,10 +54,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/listings?propertyType=villa"
+                  href="/contact"
                   className="hover:text-white transition-colors"
                 >
-                  Private Villas
+                  Contact Advisory Desk
                 </Link>
               </li>
             </ul>
@@ -101,26 +92,36 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-[#60A5FA] mt-0.5" />
-                <span>Maker Maxity, Bandra Kurla Complex, Mumbai 400051</span>
+                <span>{SITE_CONFIG.officeAddress}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#60A5FA]" />
-                <span className="tabular-nums">+91 22 4890 2200</span>
+                <span className="tabular-nums">{SITE_CONFIG.contactPhone}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#60A5FA]" />
-                <span>concierge@havenkey.in</span>
+                <span>{SITE_CONFIG.contactEmail}</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} HavenKey Realty. All rights reserved.</p>
           <p>
-            Portfolio Showcase • Next.js App Router, Tailwind CSS, Leaflet &amp;
-            Supabase
+            © {new Date().getFullYear()} {SITE_CONFIG.fullBrandName}. All rights
+            reserved.
           </p>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy" className="hover:text-slate-300 transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-slate-300 transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/contact" className="hover:text-slate-300 transition-colors">
+              Contact
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
