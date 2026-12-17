@@ -194,9 +194,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0F172A] text-[11px] font-bold text-white">
               {initials}
             </span>
-            <span className="hidden sm:inline max-w-[140px] truncate">
-              {displayName}
-            </span>
             <span className="rounded bg-[#2563EB] px-1.5 py-0.5 text-[10px] font-bold text-white">
               ADMIN
             </span>
