@@ -232,3 +232,20 @@ create policy "Admins can upload property images"
 create policy "Admins can delete property images"
   on storage.objects for delete
   using (bucket_id = 'property-images' and public.is_admin());
+
+-- 7. SCHEMA & TABLE GRANTS (RLS enforces row-level security)
+grant usage on schema public to anon, authenticated;
+
+grant select on public.profiles to anon, authenticated;
+grant update on public.profiles to authenticated;
+
+grant select on public.properties to anon, authenticated;
+grant insert, update, delete on public.properties to authenticated;
+
+grant select on public.property_images to anon, authenticated;
+grant insert, update, delete on public.property_images to authenticated;
+
+grant select, insert, delete on public.favorites to authenticated;
+
+grant insert on public.tour_requests to anon, authenticated;
+grant select, update on public.tour_requests to authenticated;

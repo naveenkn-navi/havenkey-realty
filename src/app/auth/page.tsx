@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
   Building2,
@@ -20,7 +19,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export default function AuthPage() {
-  const router = useRouter();
   const { refreshAuth } = useAuth();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [fullName, setFullName] = useState("");
@@ -46,8 +44,7 @@ export default function AuthPage() {
         }
         await refreshAuth();
         toast.success("Welcome back to HavenKey Realty");
-        router.push("/");
-        router.refresh();
+        window.location.assign("/");
       } else {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
@@ -63,8 +60,7 @@ export default function AuthPage() {
         if (data.session) {
           await refreshAuth();
           toast.success("Account created! Welcome to HavenKey Realty.");
-          router.push("/");
-          router.refresh();
+          window.location.assign("/");
         } else {
           toast.success(
             "Check your email to confirm your account before signing in."
@@ -104,8 +100,7 @@ export default function AuthPage() {
           ? "Signed in as Demo Principal Advisor (Admin)"
           : "Signed in as Demo Private Buyer"
       );
-      router.push(role === "admin" ? "/admin" : "/favorites");
-      router.refresh();
+      window.location.assign(role === "admin" ? "/admin" : "/favorites");
     } finally {
       setDemoLoading(null);
     }
