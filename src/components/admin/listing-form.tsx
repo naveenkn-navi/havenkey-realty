@@ -472,8 +472,8 @@ export function ListingForm({ initialProperty }: ListingFormProps) {
         <ImageUploader images={images} onChange={setImages} />
       </section>
 
-      {/* Submit (Sticky bottom bar on mobile/tablet, inline on desktop) */}
-      <div className="sticky bottom-[60px] md:bottom-0 z-20 -mx-4 flex items-center justify-end gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:py-0">
+      {/* Submit at the end of the form */}
+      <div className="flex items-center justify-end gap-3 pt-2">
         <Button
           type="button"
           variant="outline"

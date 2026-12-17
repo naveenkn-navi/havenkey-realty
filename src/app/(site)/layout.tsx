@@ -1,6 +1,7 @@
 import React from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 
 export default function SiteLayout({
   children,
@@ -10,8 +11,11 @@ export default function SiteLayout({
   return (
     <>
       <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
+      <main className="flex-1 pb-16 md:pb-0">{children}</main>
+      <div className="pb-16 md:pb-0">
+        <Footer />
+      </div>
+      <MobileBottomNav />
     </>
   );
 }

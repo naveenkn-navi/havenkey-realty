@@ -534,9 +534,9 @@ export function ListingsExplorer({
         )}
       </div>
 
-      {/* MOBILE FLOATING MAP / LIST TOGGLE (< md) */}
+      {/* MOBILE FLOATING MAP / LIST TOGGLE (< md) — positioned above customer bottom tab bar */}
       {results.length > 0 && (
-        <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-30 -translate-x-1/2 md:hidden">
+        <div className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-1/2 z-30 -translate-x-1/2 md:hidden">
           <button
             type="button"
             onClick={() => setMobileShowMap((prev) => !prev)}
