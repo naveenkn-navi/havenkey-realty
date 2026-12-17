@@ -12,11 +12,8 @@ import {
   ShieldCheck,
   Trees,
 } from "lucide-react";
-import {
-  getAllProperties,
-  getCityCounts,
-  getFeaturedProperties,
-} from "@/lib/data/repository";
+import { getCityCountsFromList } from "@/lib/data/repository";
+import { fetchAllPropertiesFromDB } from "@/lib/data/server-repository";
 import { CITY_SUMMARIES } from "@/lib/data/properties";
 import { PropertyCard } from "@/components/properties/property-card";
 import { HeroSearch } from "@/components/home/hero-search";
@@ -49,10 +46,14 @@ const PROPERTY_STYLES = [
   },
 ];
 
-export default function HomePage() {
-  const featured = getFeaturedProperties(6);
-  const allProperties = getAllProperties();
-  const cityCounts = getCityCounts();
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const allProperties = await fetchAllPropertiesFromDB();
+  const featured = allProperties
+    .filter((p) => p.isFeatured && p.status !== "sold")
+    .slice(0, 6);
+  const cityCounts = getCityCountsFromList(allProperties);
 
   return (
     <div className="flex flex-col">

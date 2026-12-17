@@ -100,7 +100,7 @@ export default function AuthPage() {
           ? "Signed in as Demo Principal Advisor (Admin)"
           : "Signed in as Demo Private Buyer"
       );
-      window.location.assign(role === "admin" ? "/admin" : "/favorites");
+      window.location.assign(role === "admin" ? "/admin" : "/");
     } finally {
       setDemoLoading(null);
     }

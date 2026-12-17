@@ -16,8 +16,12 @@ export function getPropertyBySlug(slug: string): Property | undefined {
   return SEED_PROPERTIES.find((p) => p.slug === slug);
 }
 
-export function getSimilarProperties(property: Property, limit = 3): Property[] {
-  const candidates = SEED_PROPERTIES.filter(
+export function getSimilarPropertiesFromList(
+  allProperties: Property[],
+  property: Property,
+  limit = 3
+): Property[] {
+  const candidates = allProperties.filter(
     (p) => p.id !== property.id && p.listingType === property.listingType
   );
 
@@ -33,8 +37,15 @@ export function getSimilarProperties(property: Property, limit = 3): Property[] 
     .slice(0, limit);
 }
 
-export function filterProperties(filters: PropertyFilters): Property[] {
-  let results = [...SEED_PROPERTIES];
+export function getSimilarProperties(property: Property, limit = 3): Property[] {
+  return getSimilarPropertiesFromList(SEED_PROPERTIES, property, limit);
+}
+
+export function filterPropertiesFromList(
+  source: Property[],
+  filters: PropertyFilters
+): Property[] {
+  let results = [...source];
 
   if (filters.query && filters.query.trim().length > 0) {
     const q = filters.query.trim().toLowerCase();
@@ -123,9 +134,19 @@ export function filterProperties(filters: PropertyFilters): Property[] {
   return results;
 }
 
-export function getCityCounts(): Record<string, number> {
-  return SEED_PROPERTIES.reduce<Record<string, number>>((acc, prop) => {
+export function filterProperties(filters: PropertyFilters): Property[] {
+  return filterPropertiesFromList(SEED_PROPERTIES, filters);
+}
+
+export function getCityCountsFromList(
+  properties: Property[]
+): Record<string, number> {
+  return properties.reduce<Record<string, number>>((acc, prop) => {
     acc[prop.city] = (acc[prop.city] ?? 0) + 1;
     return acc;
   }, {});
+}
+
+export function getCityCounts(): Record<string, number> {
+  return getCityCountsFromList(SEED_PROPERTIES);
 }

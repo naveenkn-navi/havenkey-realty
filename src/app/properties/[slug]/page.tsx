@@ -16,10 +16,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import {
-  getAllProperties,
-  getPropertyBySlug,
-  getSimilarProperties,
-} from "@/lib/data/repository";
+  fetchPropertyBySlugFromDB,
+  fetchSimilarPropertiesFromDB,
+} from "@/lib/data/server-repository";
 import {
   formatBHK,
   formatINR,
@@ -37,9 +36,7 @@ import { PropertyActions } from "@/components/properties/property-actions";
 import { PropertyCard } from "@/components/properties/property-card";
 import { PropertyMap } from "@/components/map/property-map";
 
-export function generateStaticParams() {
-  return getAllProperties().map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -47,7 +44,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const property = getPropertyBySlug(slug);
+  const property = await fetchPropertyBySlugFromDB(slug);
   if (!property) {
     return { title: "Residence Not Found" };
   }
@@ -63,13 +60,13 @@ export default async function PropertyDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const property = getPropertyBySlug(slug);
+  const property = await fetchPropertyBySlugFromDB(slug);
 
   if (!property) {
     notFound();
   }
 
-  const similarProperties = getSimilarProperties(property, 3);
+  const similarProperties = await fetchSimilarPropertiesFromDB(property, 3);
 
   return (
     <div className="bg-[#F8FAFC] pb-24 lg:pb-16">

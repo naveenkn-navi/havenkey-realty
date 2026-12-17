@@ -8,8 +8,7 @@ export const DEMO_AGENTS: AgentProfile[] = [
     phone: "+91 98201 44510",
     title: "Principal Luxury Advisor",
     reraId: "A51900028412",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
+    avatarUrl: "/images/agents/aarav-mehta.jpg",
   },
   {
     id: "agent-ananya",
@@ -18,8 +17,7 @@ export const DEMO_AGENTS: AgentProfile[] = [
     phone: "+91 98450 77219",
     title: "Senior Private Client Partner",
     reraId: "PRM/KA/RERA/1251/446",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
+    avatarUrl: "/images/agents/ananya-deshmukh.jpg",
   },
   {
     id: "agent-kabir",
@@ -28,8 +26,7 @@ export const DEMO_AGENTS: AgentProfile[] = [
     phone: "+91 98112 63904",
     title: "Director — NCR & Coastal Estates",
     reraId: "RC/HARERA/GGM/1924",
-    avatarUrl:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    avatarUrl: "/images/agents/kabir-malhotra.jpg",
   },
 ];
 

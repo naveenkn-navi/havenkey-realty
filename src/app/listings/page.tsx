@@ -1,6 +1,9 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { fetchAllPropertiesFromDB } from "@/lib/data/server-repository";
 import { ListingsExplorer } from "@/components/listings/listings-explorer";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Explore Luxury Residences",
@@ -8,7 +11,9 @@ export const metadata: Metadata = {
     "Filter luxury apartments, villas, and penthouses across Mumbai, Bengaluru, Gurugram, Hyderabad, and Goa with interactive map search.",
 };
 
-export default function ListingsPage() {
+export default async function ListingsPage() {
+  const initialProperties = await fetchAllPropertiesFromDB();
+
   return (
     <Suspense
       fallback={
@@ -17,7 +22,7 @@ export default function ListingsPage() {
         </div>
       }
     >
-      <ListingsExplorer />
+      <ListingsExplorer initialProperties={initialProperties} />
     </Suspense>
   );
 }

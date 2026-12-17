@@ -13,10 +13,11 @@ import {
   X,
 } from "lucide-react";
 import { ALL_AMENITIES } from "@/lib/data/properties";
-import { filterProperties } from "@/lib/data/repository";
+import { filterPropertiesFromList } from "@/lib/data/repository";
 import { formatINR } from "@/lib/format";
 import type {
   ListingType,
+  Property,
   PropertyFilters,
   PropertyStatus,
   PropertyType,
@@ -40,7 +41,11 @@ const CITIES = [
   "New Delhi",
 ];
 
-export function ListingsExplorer() {
+export function ListingsExplorer({
+  initialProperties,
+}: {
+  initialProperties: Property[];
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -73,7 +78,10 @@ export function ListingsExplorer() {
     };
   }, [searchParams]);
 
-  const results = useMemo(() => filterProperties(filters), [filters]);
+  const results = useMemo(
+    () => filterPropertiesFromList(initialProperties, filters),
+    [initialProperties, filters]
+  );
 
   const updateParam = (updates: Record<string, string | undefined>) => {
     const params = new URLSearchParams(searchParams.toString());

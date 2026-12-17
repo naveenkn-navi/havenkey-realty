@@ -74,7 +74,15 @@ export function mapDbPropertyToDomain(row: DbPropertyRow): Property {
       isPrimary: img.is_primary,
     }));
 
-  const defaultAgent = DEMO_AGENTS[0];
+  const cityLower = row.city.toLowerCase();
+  const defaultAgent =
+    cityLower === "bengaluru" ||
+    cityLower === "hyderabad" ||
+    cityLower === "chennai"
+      ? DEMO_AGENTS[1]
+      : cityLower === "gurugram" || cityLower === "new delhi"
+        ? DEMO_AGENTS[2]
+        : DEMO_AGENTS[0];
   const agent: AgentProfile = row.agent
     ? {
         id: row.agent.id,
